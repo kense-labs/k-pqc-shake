@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_shake_core;
 
 import std;
 

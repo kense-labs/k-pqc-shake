@@ -1,7 +1,7 @@
 namespace pqc_shake;
 
 import std;
-import .internal.core;
+import .internal.pqc_shake_core;
 
 struct XofResult {
     ok:         bool   = false,
@@ -26,6 +26,6 @@ fn squeeze_xof(bits: i64, data: const u8[:], out_len: i64) -> XofResult {
         return XofResult { ok: false, rc: 2, .. };
     }
     let rate = if bits == 128 { 168 } else { 136 };
-    let buf = core::shake_absorb_squeeze(rate, data, out_len);
+    let buf = pqc_shake_core::shake_absorb_squeeze(rate, data, out_len);
     return XofResult { ok: true, rc: 0, rate_bytes: rate, out_len: out_len, bytes: buf };
 }
