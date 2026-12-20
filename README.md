@@ -1,6 +1,6 @@
 # k-pqc-shake
 
-K2007 · 可扩展输出哈希 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2007 · 可扩展输出哈希 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 FIPS 202 SHAKE128/SHAKE256 可扩展输出 XOF：纯 K 完整 Keccak-f[1600] 24 轮海绵置换、域分隔符 0x1F 与任意输出长度挤压，精确匹配 NIST 官方测试向量。
 
@@ -11,7 +11,7 @@ FIPS 202 SHAKE128/SHAKE256 可扩展输出 XOF：纯 K 完整 Keccak-f[1600] 24 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_shake;`：
 
 ```sh
-k add kense-labs/k-pqc-shake --version "^0.1.0"
+k add kense-labs/k-pqc-shake --version "^0.1.1"
 k lock
 k audit
 ```
