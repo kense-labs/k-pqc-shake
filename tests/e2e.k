@@ -32,5 +32,11 @@ fn main() {
     // 03. Isolated replay deterministic
     let s256_abc_b = pqc_shake::squeeze_xof(256, "abc", 16);
     assert(s256_abc_b.bytes[0] == 0x48 && s256_abc_b.bytes[15] == 0x4d);
+
+    let long_msg: u8[150] = [0x61; 150];
+    let s256_long = pqc_shake::squeeze_xof(256, long_msg[..], 16);
+    assert(s256_long.ok && s256_long.rate_bytes == 136 && s256_long.out_len == 16);
+    assert(pqc_shake::shake_diagnostic(2) == "output length out of supported range 1..64");
+    assert(pqc_shake::shake_diagnostic(99) == "unknown shake error");
     print("E2E OK");
 }
