@@ -18,7 +18,7 @@ fn shake_diagnostic(rc: i64) -> const u8[:] {
     return "unknown shake error";
 }
 
-fn squeeze_xof(bits: i64, data: const u8[:], out_len: i64) -> XofResult {
+inline fn squeeze_xof(bits: i64, data: const u8[:], out_len: i64) -> XofResult {
     if bits != 128 && bits != 256 {
         return XofResult { ok: false, rc: 1, .. };
     }
